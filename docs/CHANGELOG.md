@@ -32,6 +32,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- REQ-RUNTIME-004: new "Runtime settings" section in docs/CONFIGURATION.md. None of the settings is DB-capable: the limits
+  (`timeout`, `idle_timeout`, `max_upload_bytes`, `max_render_pixels`, `engine_memory_limit`) bound the Python engine
+  that processes untrusted uploads (security controls), and the rest is binary, path, access and wiring, so the bundle
+  has no settings port and no `runtime_settings` option. No code change.
+
 ## [1.8.3] - 2026-12-13
 
 ### Changed

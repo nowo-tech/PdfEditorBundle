@@ -183,3 +183,31 @@ The `framework` translator / asset packages are prepended only when FrameworkBun
 `symfony/asset`, SecurityBundle, CSRF protection and `nowo-tech/ui-kit-bundle` are runtime requirements (the views use
 `asset(..., 'nowo_pdf_editor')` — `/bundles/nowopdfeditor`, or `/bundles/pdfeditor` with the deprecated
 `PdfEditorBundle` class — and the UiKit layouts / scaffolds).
+
+## Runtime settings (REQ-RUNTIME-004)
+
+**None DB-capable; every setting is env-only, so the bundle has no settings port, no Instance Settings section and no
+`runtime_settings` option.** This is the documentation-only path of REQ-RUNTIME-004 (rule 6).
+
+The bundle stores PDFs a user uploads and, in `python` mode, hands them to a PyMuPDF subprocess. The limits
+(`timeout`, `idle_timeout`, `max_upload_bytes`, `max_render_pixels`, `engine_memory_limit`) are the **security
+controls** that bound that work (DoS guards, fail-closed: a larger upload is refused, a slower engine is killed, a
+bigger page is rendered at a lower dpi); a value from the database could raise them, so they never come from it. The
+binary, script and workspace path decide which program runs and where uploads are written, and the access settings
+decide who may use the editor. The bundle has no database of its own and must work without one.
+
+| Key | Type | Default | Secret | Env-only | Why env-only |
+| --- | --- | --- | --- | --- | --- |
+| `profiles.<name>.timeout`, `profiles.<name>.idle_timeout` | float (s) | `60` / `30` | no | yes | **security control**: wall-clock and idle limit of the engine process (DoS guard, REQ-RUNTIME-001) |
+| `profiles.<name>.max_upload_bytes` | int | `26214400` | no | yes | **security control**: largest PDF accepted by upload and apply (fail-closed) |
+| `profiles.<name>.max_render_pixels`, `profiles.<name>.engine_memory_limit` | int | `25000000` / `1024` MiB | no | yes | **security control**: pixel and address-space caps of the engine (REQ-SEC-004) |
+| `profiles.<name>.render_dpi` | int | `144` | no | yes | resolution argument of the engine process; its output is bounded by `max_render_pixels`, so it is part of the same resource budget |
+| `profiles.<name>.engine_mode` | enum | `client` | no | yes | wiring: whether the Python engine exists at all (`client` / `python`) |
+| `profiles.<name>.python_binary`, `profiles.<name>.engine_script` | string | `python3` / bundled script | no | yes | **security control**: which program is executed |
+| `profiles.<name>.workspace_dir` | string | `%kernel.project_dir%/var/pdf-editor` | no | yes | **security control**: where uploads are written (path on disk, private-directory checks) |
+| `default_profile` | string | `default` | no | yes | wiring: the profile used without a name (validated at build time) |
+| `web_ui.layout_template`, `web_ui.templates.*` | string\|null | `null` / bundled templates | no | yes | compile-time wiring of the page templates |
+| `security.access_roles`, `security.access_checker` | list / string\|null | `[ROLE_ADMIN]` / `null` | no | yes | **security control**: who may use the editor |
+| `security.allow_unauthenticated`, `security.allow_ownerless_workspaces` | bool | `false` | no | yes | **security control**: anonymous and ownerless access |
+
+The bundle owns no secret, makes no outbound request and keeps nothing in a database (workspaces are directories).
