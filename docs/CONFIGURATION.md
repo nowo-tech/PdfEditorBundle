@@ -42,6 +42,7 @@ Only the profile named by `default_profile` is used: the engine, the workspace m
 - [`engine_mode`](#engine_mode)
 - [Workspace ownership](#workspace-ownership)
 - [Requirements](#requirements)
+- [Runtime settings (REQ-RUNTIME-004)](#runtime-settings-req-runtime-004)
 
 ## Profiles
 

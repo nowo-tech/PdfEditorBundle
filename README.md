@@ -103,7 +103,6 @@ See [docs/INSTALLATION.md](docs/INSTALLATION.md).
 - [Installation](docs/INSTALLATION.md)
 - [Configuration](docs/CONFIGURATION.md)
 - [Usage](docs/USAGE.md)
-- [Architecture, ports and DDD hosts](docs/ARCHITECTURE.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](docs/CHANGELOG.md)
@@ -116,6 +115,7 @@ See [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ### Additional documentation
 
+- [Architecture, ports and DDD hosts](docs/ARCHITECTURE.md)
 - [Templates and page contract (UiKit, overrides)](docs/TEMPLATES.md)
 - [Architecture decisions (ADR)](docs/adr/README.md)
 - [Demo with FrankenPHP](docs/DEMO-FRANKENPHP.md)
@@ -129,7 +129,7 @@ See [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 - Tests: PHPUnit (`Unit`, `Integration` suites); see [docs/TESTING.md](docs/TESTING.md).
 - PHP: 100% line coverage of `src/` (`composer coverage-check` / `composer test-coverage-100` fails below 100%).
-- TS/JS: N/A — no unit tests yet; the React editor is type-checked (`make test-ts`) and built in CI.
+- TS/JS: 97.61% (min of statements / branches / functions / lines of `logger.ts`, Vitest; `make test-ts` prints the global value; gate 90%). The React editor itself is type-checked and built in CI.
 - Python: 98.64% lines of `engine/pdf_editor_engine.py` (`make test-python`, pytest-cov, fails below 90%).
 
 ```bash
