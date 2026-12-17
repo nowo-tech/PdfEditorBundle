@@ -153,7 +153,9 @@ test-python: ensure-up
 test-ts:
 	pnpm install --frozen-lockfile
 	pnpm run typecheck
-	pnpm run test:coverage
+	pnpm run test:coverage > coverage-ts.txt 2>&1 || { cat coverage-ts.txt; exit 1; }
+	cat coverage-ts.txt
+	./.scripts/ts-coverage-percent.sh coverage-ts.txt
 
 release-check-demos:
 	@$(MAKE) -C demo release-check
